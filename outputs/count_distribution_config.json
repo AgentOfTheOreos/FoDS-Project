@@ -1,0 +1,22 @@
+{
+  "binning_rule": "Integer counts use width-100 bins beginning at zero.",
+  "bin_width": 100,
+  "training_max_count": 957,
+  "overflow_lower_bound": 1000,
+  "labels": [
+    "0-99",
+    "100-199",
+    "200-299",
+    "300-399",
+    "400-499",
+    "500-599",
+    "600-699",
+    "700-799",
+    "800-899",
+    "900-999",
+    "1000+"
+  ],
+  "training_hours": 11539,
+  "validation_hours": 2208,
+  "binned_total_variation_distance": 0.2794633291509198
+}

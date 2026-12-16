@@ -1,0 +1,2 @@
+model_id,method,period,n,mae,rmse,mean_negative_log_probability
+poisson_alpha_0p0001,poisson,test,3632,86.63236529769,174.71110291465274,25.71504657010562

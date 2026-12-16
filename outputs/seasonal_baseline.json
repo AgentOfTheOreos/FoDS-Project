@@ -1,0 +1,296 @@
+{
+  "model_id": "seasonal_baseline",
+  "training_row_count": 11539,
+  "overall_training_mean": 154.43998613398043,
+  "fallback_rule": "Use the overall training mean when an hour/workingday pair is absent.",
+  "lookup": [
+    {
+      "hour": 0,
+      "workingday": 0,
+      "mean_count": 72.91503267973856,
+      "observation_count": 153
+    },
+    {
+      "hour": 0,
+      "workingday": 1,
+      "mean_count": 29.58966565349544,
+      "observation_count": 329
+    },
+    {
+      "hour": 1,
+      "workingday": 0,
+      "mean_count": 55.65359477124183,
+      "observation_count": 153
+    },
+    {
+      "hour": 1,
+      "workingday": 1,
+      "mean_count": 13.798780487804878,
+      "observation_count": 328
+    },
+    {
+      "hour": 2,
+      "workingday": 0,
+      "mean_count": 43.88079470198676,
+      "observation_count": 151
+    },
+    {
+      "hour": 2,
+      "workingday": 1,
+      "mean_count": 7.414330218068536,
+      "observation_count": 321
+    },
+    {
+      "hour": 3,
+      "workingday": 0,
+      "mean_count": 21.99337748344371,
+      "observation_count": 151
+    },
+    {
+      "hour": 3,
+      "workingday": 1,
+      "mean_count": 4.241830065359477,
+      "observation_count": 306
+    },
+    {
+      "hour": 4,
+      "workingday": 0,
+      "mean_count": 6.6866666666666665,
+      "observation_count": 150
+    },
+    {
+      "hour": 4,
+      "workingday": 1,
+      "mean_count": 4.321311475409836,
+      "observation_count": 305
+    },
+    {
+      "hour": 5,
+      "workingday": 0,
+      "mean_count": 6.937931034482759,
+      "observation_count": 145
+    },
+    {
+      "hour": 5,
+      "workingday": 1,
+      "mean_count": 19.200607902735563,
+      "observation_count": 329
+    },
+    {
+      "hour": 6,
+      "workingday": 0,
+      "mean_count": 14.828947368421053,
+      "observation_count": 152
+    },
+    {
+      "hour": 6,
+      "workingday": 1,
+      "mean_count": 81.9939393939394,
+      "observation_count": 330
+    },
+    {
+      "hour": 7,
+      "workingday": 0,
+      "mean_count": 34.77922077922078,
+      "observation_count": 154
+    },
+    {
+      "hour": 7,
+      "workingday": 1,
+      "mean_count": 231.37878787878788,
+      "observation_count": 330
+    },
+    {
+      "hour": 8,
+      "workingday": 0,
+      "mean_count": 83.05194805194805,
+      "observation_count": 154
+    },
+    {
+      "hour": 8,
+      "workingday": 1,
+      "mean_count": 392.0030303030303,
+      "observation_count": 330
+    },
+    {
+      "hour": 9,
+      "workingday": 0,
+      "mean_count": 133.33116883116884,
+      "observation_count": 154
+    },
+    {
+      "hour": 9,
+      "workingday": 1,
+      "mean_count": 202.0939393939394,
+      "observation_count": 330
+    },
+    {
+      "hour": 10,
+      "workingday": 0,
+      "mean_count": 202.86363636363637,
+      "observation_count": 154
+    },
+    {
+      "hour": 10,
+      "workingday": 1,
+      "mean_count": 110.46666666666667,
+      "observation_count": 330
+    },
+    {
+      "hour": 11,
+      "workingday": 0,
+      "mean_count": 251.16883116883116,
+      "observation_count": 154
+    },
+    {
+      "hour": 11,
+      "workingday": 1,
+      "mean_count": 128.12424242424242,
+      "observation_count": 330
+    },
+    {
+      "hour": 12,
+      "workingday": 0,
+      "mean_count": 296.8181818181818,
+      "observation_count": 154
+    },
+    {
+      "hour": 12,
+      "workingday": 1,
+      "mean_count": 161.70996978851963,
+      "observation_count": 331
+    },
+    {
+      "hour": 13,
+      "workingday": 0,
+      "mean_count": 305.18831168831167,
+      "observation_count": 154
+    },
+    {
+      "hour": 13,
+      "workingday": 1,
+      "mean_count": 160.5740181268882,
+      "observation_count": 331
+    },
+    {
+      "hour": 14,
+      "workingday": 0,
+      "mean_count": 301.3961038961039,
+      "observation_count": 154
+    },
+    {
+      "hour": 14,
+      "workingday": 1,
+      "mean_count": 148.22658610271904,
+      "observation_count": 331
+    },
+    {
+      "hour": 15,
+      "workingday": 0,
+      "mean_count": 301.8766233766234,
+      "observation_count": 154
+    },
+    {
+      "hour": 15,
+      "workingday": 1,
+      "mean_count": 159.89123867069486,
+      "observation_count": 331
+    },
+    {
+      "hour": 16,
+      "workingday": 0,
+      "mean_count": 296.2012987012987,
+      "observation_count": 154
+    },
+    {
+      "hour": 16,
+      "workingday": 1,
+      "mean_count": 233.62048192771084,
+      "observation_count": 332
+    },
+    {
+      "hour": 17,
+      "workingday": 0,
+      "mean_count": 268.7402597402597,
+      "observation_count": 154
+    },
+    {
+      "hour": 17,
+      "workingday": 1,
+      "mean_count": 428.13253012048193,
+      "observation_count": 332
+    },
+    {
+      "hour": 18,
+      "workingday": 0,
+      "mean_count": 234.1437908496732,
+      "observation_count": 153
+    },
+    {
+      "hour": 18,
+      "workingday": 1,
+      "mean_count": 402.9184290030212,
+      "observation_count": 331
+    },
+    {
+      "hour": 19,
+      "workingday": 0,
+      "mean_count": 190.62745098039215,
+      "observation_count": 153
+    },
+    {
+      "hour": 19,
+      "workingday": 1,
+      "mean_count": 283.25075528700904,
+      "observation_count": 331
+    },
+    {
+      "hour": 20,
+      "workingday": 0,
+      "mean_count": 141.281045751634,
+      "observation_count": 153
+    },
+    {
+      "hour": 20,
+      "workingday": 1,
+      "mean_count": 201.77341389728096,
+      "observation_count": 331
+    },
+    {
+      "hour": 21,
+      "workingday": 0,
+      "mean_count": 114.54248366013071,
+      "observation_count": 153
+    },
+    {
+      "hour": 21,
+      "workingday": 1,
+      "mean_count": 153.3141993957704,
+      "observation_count": 331
+    },
+    {
+      "hour": 22,
+      "workingday": 0,
+      "mean_count": 95.13725490196079,
+      "observation_count": 153
+    },
+    {
+      "hour": 22,
+      "workingday": 1,
+      "mean_count": 113.00906344410876,
+      "observation_count": 331
+    },
+    {
+      "hour": 23,
+      "workingday": 0,
+      "mean_count": 69.81045751633987,
+      "observation_count": 153
+    },
+    {
+      "hour": 23,
+      "workingday": 1,
+      "mean_count": 70.75226586102718,
+      "observation_count": 331
+    }
+  ]
+}

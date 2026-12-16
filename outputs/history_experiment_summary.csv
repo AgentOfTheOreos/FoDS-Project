@@ -1,0 +1,3 @@
+input_set,selected_alpha,n_validation,validation_mae,calendar_only_mae_minus_full_mae,input_description
+calendar_only,0.0001,2208,115.16784409304123,64.93955456593164,"Target hour, weekday, month, holiday, and working-day status."
+full_required_inputs,0.0001,2208,50.228289527109574,64.93955456593164,"Calendar inputs plus three count lags, the previous-24-hour mean, previous-hour weather, and seven missing-history flags."

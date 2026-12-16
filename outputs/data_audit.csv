@@ -1,0 +1,5 @@
+period,start_inclusive,end_exclusive,expected_hours,observed_rows,unique_observed_timestamps,missing_timestamps,duplicate_timestamp_groups,duplicate_rows_excluded,invalid_target_rows,invalid_timestamp_rows,outside_period_rows,excluded_rows,usable_target_rows,exclusion_rule
+training,2011-01-01 00:00:00,2012-05-01 00:00:00,11664,11539,11539,125,0,0,0,0,0,0,11539,Exclude rows with invalid timestamps or counts; exclude every row sharing a duplicated timestamp; exclude timestamps outside the defined study periods.
+validation,2012-05-01 00:00:00,2012-08-01 00:00:00,2208,2208,2208,0,0,0,0,0,0,0,2208,Exclude rows with invalid timestamps or counts; exclude every row sharing a duplicated timestamp; exclude timestamps outside the defined study periods.
+test,2012-08-01 00:00:00,2013-01-01 00:00:00,3672,3632,3632,40,0,0,0,0,0,0,3632,Exclude rows with invalid timestamps or counts; exclude every row sharing a duplicated timestamp; exclude timestamps outside the defined study periods.
+unassigned,,,0,0,0,0,0,0,0,0,0,0,0,Exclude rows with invalid timestamps or counts; exclude every row sharing a duplicated timestamp; exclude timestamps outside the defined study periods.

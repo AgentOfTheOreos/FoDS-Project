@@ -1,0 +1,130 @@
+{
+  "periods": {
+    "training": {
+      "start_inclusive": "2011-01-01 00:00:00",
+      "end_exclusive": "2012-05-01 00:00:00"
+    },
+    "validation": {
+      "start_inclusive": "2012-05-01 00:00:00",
+      "end_exclusive": "2012-08-01 00:00:00"
+    },
+    "test": {
+      "start_inclusive": "2012-08-01 00:00:00",
+      "end_exclusive": "2013-01-01 00:00:00"
+    }
+  },
+  "validation_target_hours": 2208,
+  "candidate_grids": {
+    "ridge_alpha": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "lasso_alpha": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "poisson_alpha": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0
+    ],
+    "bayesian_prior_precision": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1
+    ],
+    "bayesian_noise_variance": [
+      2500.0,
+      10000.0,
+      40000.0,
+      100000.0
+    ]
+  },
+  "point_score": "MAE; negative Ridge/Lasso/Bayesian means clipped to zero; no rounding.",
+  "candidate_selection_tie_rule": "Lowest validation MAE; ties use the declared candidate order.",
+  "default_model_tie_rule": "Lowest selected validation MAE; ties favor method order with seasonal baseline first.",
+  "selected_model_ids": {
+    "seasonal_baseline": "seasonal_baseline",
+    "ridge": "ridge_alpha_0p0001",
+    "lasso": "lasso_alpha_0p0001",
+    "poisson": "poisson_alpha_0p0001",
+    "bayesian": "bayesian_precision_0p0001_noise_2500"
+  },
+  "default_model_id": "ridge_alpha_0p0001",
+  "default_method": "ridge",
+  "preprocessor_path": "outputs\\preprocessor.json",
+  "model_input_columns": [
+    "hour=00",
+    "hour=01",
+    "hour=02",
+    "hour=03",
+    "hour=04",
+    "hour=05",
+    "hour=06",
+    "hour=07",
+    "hour=08",
+    "hour=09",
+    "hour=10",
+    "hour=11",
+    "hour=12",
+    "hour=13",
+    "hour=14",
+    "hour=15",
+    "hour=16",
+    "hour=17",
+    "hour=18",
+    "hour=19",
+    "hour=20",
+    "hour=21",
+    "hour=22",
+    "hour=23",
+    "weekday=00",
+    "weekday=01",
+    "weekday=02",
+    "weekday=03",
+    "weekday=04",
+    "weekday=05",
+    "weekday=06",
+    "month=01",
+    "month=02",
+    "month=03",
+    "month=04",
+    "month=05",
+    "month=06",
+    "month=07",
+    "month=08",
+    "month=09",
+    "month=10",
+    "month=11",
+    "month=12",
+    "holiday",
+    "workingday",
+    "previous_hour_count",
+    "previous_day_count",
+    "previous_week_count",
+    "previous_24h_mean_count",
+    "previous_hour_temp",
+    "previous_hour_humidity",
+    "previous_hour_windspeed",
+    "missing_previous_hour_count",
+    "missing_previous_day_count",
+    "missing_previous_week_count",
+    "missing_previous_24h_mean_count",
+    "missing_previous_hour_temp",
+    "missing_previous_hour_humidity",
+    "missing_previous_hour_windspeed"
+  ],
+  "test_period_used_for_selection": false
+}

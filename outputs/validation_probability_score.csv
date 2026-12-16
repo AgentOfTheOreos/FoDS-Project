@@ -1,0 +1,2 @@
+model_id,method,n,mean_negative_log_probability
+poisson_alpha_0p0001,poisson,2208,22.43368383094378
