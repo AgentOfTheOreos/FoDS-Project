@@ -426,6 +426,9 @@ def main() -> None:
     from diagnostics import run_post_selection_analyses
 
     run_post_selection_analyses(results, predictions, saved)
+    from measure_fit_times import write_fit_timings
+
+    write_fit_timings()
     print(f"Saved model parameters to: {MODELS_PATH}")
     print(f"Saved selection configuration to: {CONFIG_PATH}")
 

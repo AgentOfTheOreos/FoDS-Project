@@ -81,6 +81,119 @@ def _calendar_binary(value: object, column: str, timestamp: pd.Timestamp) -> int
     return int(number)
 
 
+def _build_hour_inputs(
+    target_time: pd.Timestamp,
+    holiday: object,
+    workingday: object,
+    source_by_time: dict[pd.Timestamp, dict[str, object]],
+) -> dict[str, object]:
+    """Build predictors from calendar values and completed-hour observations."""
+    previous_hour_time = target_time - pd.Timedelta(hours=1)
+    previous_day_time = target_time - pd.Timedelta(hours=24)
+    previous_week_time = target_time - pd.Timedelta(hours=168)
+
+    previous_hour = source_by_time.get(previous_hour_time)
+    previous_day = source_by_time.get(previous_day_time)
+    previous_week = source_by_time.get(previous_week_time)
+
+    row: dict[str, object] = {
+        "hour": int(target_time.hour),
+        # The dataset convention is Sunday=0 through Saturday=6.
+        "weekday": int((target_time.day_of_week + 1) % 7),
+        "month": int(target_time.month),
+        "holiday": _calendar_binary(holiday, "holiday", target_time),
+        "workingday": _calendar_binary(
+            workingday, "workingday", target_time
+        ),
+        "previous_hour_count": (
+            _finite_number(previous_hour["target_count"])
+            if previous_hour is not None
+            else None
+        ),
+        "previous_day_count": (
+            _finite_number(previous_day["target_count"])
+            if previous_day is not None
+            else None
+        ),
+        "previous_week_count": (
+            _finite_number(previous_week["target_count"])
+            if previous_week is not None
+            else None
+        ),
+        "previous_hour_count_source_timestamp": _timestamp_text(
+            previous_hour_time if previous_hour is not None else None
+        ),
+        "previous_day_count_source_timestamp": _timestamp_text(
+            previous_day_time if previous_day is not None else None
+        ),
+        "previous_week_count_source_timestamp": _timestamp_text(
+            previous_week_time if previous_week is not None else None
+        ),
+    }
+
+    # Exactly 24 completed hours: t-24 through t-1, inclusive.
+    window_times = pd.date_range(
+        end=previous_hour_time, periods=24, freq="h"
+    )
+    window_sources = [source_by_time.get(source_time) for source_time in window_times]
+    window_counts = [
+        _finite_number(source["target_count"]) if source is not None else None
+        for source in window_sources
+    ]
+    complete_window = all(value is not None for value in window_counts)
+    row["previous_24h_mean_count"] = (
+        sum(value for value in window_counts if value is not None) / 24
+        if complete_window
+        else None
+    )
+    row["previous_24h_source_start_timestamp"] = _timestamp_text(window_times[0])
+    row["previous_24h_source_end_timestamp"] = _timestamp_text(window_times[-1])
+
+    # Weather for the target hour is unavailable at issue time; use only t-1.
+    for feature_name, source_column in (
+        ("previous_hour_temp", "temp"),
+        ("previous_hour_humidity", "hum"),
+        ("previous_hour_windspeed", "windspeed"),
+    ):
+        source_value = (
+            _finite_number(previous_hour[source_column])
+            if previous_hour is not None
+            else None
+        )
+        row[feature_name] = source_value
+        row[f"{feature_name}_source_timestamp"] = _timestamp_text(
+            previous_hour_time if previous_hour is not None else None
+        )
+
+    for feature_name in HISTORICAL_FEATURES:
+        row[f"missing_{feature_name}"] = row[feature_name] is None
+    return row
+
+
+def build_replay_features(
+    hourly: pd.DataFrame,
+    target_time: pd.Timestamp,
+    holiday: int,
+    workingday: int,
+) -> pd.DataFrame:
+    """Build one input row without reading the target hour's outcome or weather."""
+    target_time = pd.Timestamp(target_time)
+    history = hourly.loc[
+        (~hourly["excluded"])
+        & hourly["timestamp"].ge(target_time - pd.Timedelta(hours=168))
+        & hourly["timestamp"].lt(target_time)
+    ].copy()
+    if history["timestamp"].duplicated().any():
+        raise ValueError("Replay history contains duplicate timestamps.")
+    sources = history.set_index("timestamp").to_dict(orient="index")
+    inputs = _build_hour_inputs(target_time, holiday, workingday, sources)
+    metadata = {
+        "timestamp": target_time, "period": "test",
+        "source_row": None, "target_count": None,
+    }
+    return pd.DataFrame([{**metadata, **inputs}])
+
+
 def build_raw_features(hourly: pd.DataFrame) -> pd.DataFrame:
     """Build one raw input row per usable observed target hour.
 
@@ -110,93 +223,17 @@ def build_raw_features(hourly: pd.DataFrame) -> pd.DataFrame:
 
     source_by_time = usable.set_index("timestamp").to_dict(orient="index")
     result_rows: list[dict[str, object]] = []
-
     for _, target in usable.iterrows():
         target_time = target["timestamp"]
-        previous_hour_time = target_time - pd.Timedelta(hours=1)
-        previous_day_time = target_time - pd.Timedelta(hours=24)
-        previous_week_time = target_time - pd.Timedelta(hours=168)
-
-        previous_hour = source_by_time.get(previous_hour_time)
-        previous_day = source_by_time.get(previous_day_time)
-        previous_week = source_by_time.get(previous_week_time)
-
-        row: dict[str, object] = {
+        row = {
             "timestamp": target_time,
             "period": target["period"],
             "source_row": int(target["source_row"]),
             "target_count": int(target["target_count"]),
-            "hour": int(target_time.hour),
-            # The dataset convention is Sunday=0 through Saturday=6.
-            "weekday": int((target_time.day_of_week + 1) % 7),
-            "month": int(target_time.month),
-            "holiday": _calendar_binary(target["holiday"], "holiday", target_time),
-            "workingday": _calendar_binary(
-                target["workingday"], "workingday", target_time
-            ),
-            "previous_hour_count": (
-                _finite_number(previous_hour["target_count"])
-                if previous_hour is not None
-                else None
-            ),
-            "previous_day_count": (
-                _finite_number(previous_day["target_count"])
-                if previous_day is not None
-                else None
-            ),
-            "previous_week_count": (
-                _finite_number(previous_week["target_count"])
-                if previous_week is not None
-                else None
-            ),
-            "previous_hour_count_source_timestamp": _timestamp_text(
-                previous_hour_time if previous_hour is not None else None
-            ),
-            "previous_day_count_source_timestamp": _timestamp_text(
-                previous_day_time if previous_day is not None else None
-            ),
-            "previous_week_count_source_timestamp": _timestamp_text(
-                previous_week_time if previous_week is not None else None
-            ),
         }
-
-        # Exactly 24 completed hours: t-24 through t-1, inclusive.
-        window_times = pd.date_range(
-            end=previous_hour_time, periods=24, freq="h"
-        )
-        window_sources = [source_by_time.get(source_time) for source_time in window_times]
-        window_counts = [
-            _finite_number(source["target_count"]) if source is not None else None
-            for source in window_sources
-        ]
-        complete_window = all(value is not None for value in window_counts)
-        row["previous_24h_mean_count"] = (
-            sum(value for value in window_counts if value is not None) / 24
-            if complete_window
-            else None
-        )
-        row["previous_24h_source_start_timestamp"] = _timestamp_text(window_times[0])
-        row["previous_24h_source_end_timestamp"] = _timestamp_text(window_times[-1])
-
-        # Weather for the target hour is unavailable at issue time; use only t-1.
-        for feature_name, source_column in (
-            ("previous_hour_temp", "temp"),
-            ("previous_hour_humidity", "hum"),
-            ("previous_hour_windspeed", "windspeed"),
-        ):
-            source_value = (
-                _finite_number(previous_hour[source_column])
-                if previous_hour is not None
-                else None
-            )
-            row[feature_name] = source_value
-            row[f"{feature_name}_source_timestamp"] = _timestamp_text(
-                previous_hour_time if previous_hour is not None else None
-            )
-
-        for feature_name in HISTORICAL_FEATURES:
-            row[f"missing_{feature_name}"] = row[feature_name] is None
-
+        row.update(_build_hour_inputs(
+            target_time, target["holiday"], target["workingday"], source_by_time
+        ))
         result_rows.append(row)
 
     columns = TARGET_METADATA_COLUMNS + MODEL_INPUT_COLUMNS + PROVENANCE_COLUMNS

@@ -1,0 +1,6 @@
+model_id,method,fit_seconds,scope
+seasonal_baseline,seasonal_baseline,0.016047499957494438,"One fit on prepared training data; excludes preprocessing, search and scoring."
+ridge_alpha_0p0001,ridge,0.185097899986431,"One fit on prepared training data; excludes preprocessing, search and scoring."
+lasso_alpha_0p0001,lasso,0.020042499992996454,"One fit on prepared training data; excludes preprocessing, search and scoring."
+poisson_alpha_0p0001,poisson,0.509146700031124,"One fit on prepared training data; excludes preprocessing, search and scoring."
+bayesian_precision_0p0001_noise_2500,bayesian,0.008749700034968555,"One fit on prepared training data; excludes preprocessing, search and scoring."
